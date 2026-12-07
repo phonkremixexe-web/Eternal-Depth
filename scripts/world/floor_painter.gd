@@ -11,7 +11,7 @@ const HD_FLOOR := "res://assets/tilesets/dungeon/caju_hd/piso_pedra_hd.png"
 const HD_NORMAL := "res://assets/tilesets/dungeon/caju_hd/piso_pedra_hd_normal.png"
 const PIXEL_FALLBACK := "res://assets/tilesets/dungeon/caju_stone/caju_floor_atlas.png"
 const CELL_SIZE := 512
-const SCALE := 1.0
+const SCALE := 0.390625
 const USE_HD_FLOOR := true
 
 ## Cria o TileMapLayer, preenche salas e corredores e o adiciona ao host.
@@ -86,7 +86,7 @@ static func _find_atlas() -> String:
 		return PIXEL_FALLBACK
 	return ""
 
-## Converte um rect do mundo (px) para um rect de células de tile (16 px, scale 2).
+## Converte um rect do mundo (px) para um rect de células de tile na escala ativa.
 static func _world_rect_to_tile_rect(rect: Rect2) -> Rect2i:
 	var cell_world := CELL_SIZE * SCALE
 	var top_left := (rect.position / cell_world).floor()

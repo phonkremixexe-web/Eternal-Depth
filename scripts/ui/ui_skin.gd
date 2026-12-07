@@ -32,14 +32,15 @@ static func panel_style(kind: String = "panel") -> StyleBox:
 	var style: StyleBox = _texture_style(GOTHIC_PANEL) if gothic else null
 	if style is StyleBoxTexture and gothic:
 		var gothic_style := style as StyleBoxTexture
-		gothic_style.texture_margin_left = 200.0
-		gothic_style.texture_margin_right = 200.0
-		gothic_style.texture_margin_top = 160.0
-		gothic_style.texture_margin_bottom = 160.0
+		gothic_style.texture_margin_left = 64.0
+		gothic_style.texture_margin_right = 64.0
+		gothic_style.texture_margin_top = 52.0
+		gothic_style.texture_margin_bottom = 52.0
 		gothic_style.content_margin_left = 32.0
 		gothic_style.content_margin_right = 32.0
 		gothic_style.content_margin_top = 26.0
 		gothic_style.content_margin_bottom = 26.0
+		gothic_style.draw_center = true
 	if style == null:
 		style = _texture_style(TEXTURE_ROOT.path_join(file))
 	if style == null:

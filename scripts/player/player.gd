@@ -36,7 +36,7 @@ signal stamina_changed(current: float, maximum: float)
 const WALL_MASK := 4
 const HERO_SPRITE_FOLDER := "res://assets/characters/hero"
 const HERO_SPRITE_HEIGHT := 58.0
-const KAEL_HD_SPRITE_HEIGHT := 72.0
+const KAEL_HD_SPRITE_HEIGHT := 115.0
 const KAEL_HD_SPRITES := {
 	"s": "res://assets/characters/caju_hd/kael_sul.png",
 	"n": "res://assets/characters/caju_hd/kael_norte.png",
@@ -268,9 +268,9 @@ func _update_camera(delta: float) -> void:
 	var turn := Input.get_axis("rotate_left", "rotate_right")
 	camera.rotation += turn * camera_rotation_speed * delta
 	if Input.is_action_just_pressed("wheel_up"):
-		camera.zoom = (camera.zoom + Vector2.ONE * camera_zoom_step).clamp(Vector2(0.65, 0.65), Vector2(1.6, 1.6))
+		camera.zoom = (camera.zoom + Vector2.ONE * camera_zoom_step).clamp(Vector2(0.65, 0.65), Vector2(2.0, 2.0))
 	if Input.is_action_just_pressed("wheel_down"):
-		camera.zoom = (camera.zoom - Vector2.ONE * camera_zoom_step).clamp(Vector2(0.65, 0.65), Vector2(1.6, 1.6))
+		camera.zoom = (camera.zoom - Vector2.ONE * camera_zoom_step).clamp(Vector2(0.65, 0.65), Vector2(2.0, 2.0))
 	_update_shake(delta)
 
 ## Tremor determinístico (círculo), sem aleatoriedade por quadro; some sozinho.

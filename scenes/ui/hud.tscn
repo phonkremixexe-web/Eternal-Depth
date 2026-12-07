@@ -44,7 +44,7 @@ max_value = 100.0
 [node name="BuffsLabel" type="Label" parent="Panel/VBox"]
 theme_override_font_sizes/font_size = 12
 
-[node name="MinimapFrame" type="TextureRect" parent="."]
+[node name="MinimapFrame" type="Panel" parent="."]
 mouse_filter = 2
 
 [node name="Minimap" type="Control" parent="."]

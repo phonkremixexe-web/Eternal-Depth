@@ -17,6 +17,7 @@ func _ready() -> void:
 	panel.position = Vector2(0, 96)
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UiSkin.apply_panel(panel)
+	panel.custom_minimum_size = Vector2(440.0, 0.0)
 	if GameState.large_font:
 		panel.scale = Vector2(1.25, 1.25)
 	title_label.add_theme_color_override("font_color", Color("#e8d9b0"))
@@ -42,6 +43,7 @@ func show_summary(data: Dictionary) -> void:
 		]
 	stats_label.text = text
 	hint_label.text = "Pegue o butim e desça pelas escadas (F)"
+	panel.size = Vector2(440.0, minf(panel.get_combined_minimum_size().y, 300.0))
 	visible = true
 
 func hide_summary() -> void:

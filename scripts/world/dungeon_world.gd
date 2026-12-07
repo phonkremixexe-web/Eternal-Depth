@@ -98,7 +98,7 @@ func _process(delta: float) -> void:
 			_torch_lights.remove_at(index)
 			continue
 		var phase := _torch_clock * (2.1 + float(index % 4) * 0.23) + float(index) * 1.7
-		light.energy = 1.2 + sin(phase) * 0.08 + sin(phase * 2.7) * 0.035
+		light.energy = 1.3 + sin(phase) * 0.08 + sin(phase * 2.7) * 0.035
 
 ## Evento do andar escolhido de forma determinística pela seed.
 func _roll_floor_event() -> void:
@@ -193,7 +193,7 @@ func _generate_floor() -> void:
 func _setup_hd_atmosphere() -> void:
 	var darkness := CanvasModulate.new()
 	darkness.name = "DungeonDarkness"
-	darkness.color = Color(0.42, 0.40, 0.50)
+	darkness.color = Color(0.52, 0.47, 0.52)
 	add_child(darkness)
 
 func _add_torch(position: Vector2) -> void:
@@ -212,7 +212,7 @@ func _add_torch(position: Vector2) -> void:
 	light.texture = load(HD_LIGHT) as Texture2D
 	light.texture_scale = 4.0
 	light.color = Color(1.0, 0.62, 0.35)
-	light.energy = 1.2
+	light.energy = 1.3
 	light.position = position + Vector2(0, -18)
 	light.shadow_enabled = false
 	props_root.add_child(light)

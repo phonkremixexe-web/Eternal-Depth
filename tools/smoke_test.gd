@@ -6,7 +6,7 @@ extends Node
 
 ## Piso de verificações: se um erro de script abortar uma etapa, o teste falha
 ## em vez de passar com menos checks.
-const MIN_CHECKS := 610
+const MIN_CHECKS := 611
 
 var failures: Array[String] = []
 var checks := 0
@@ -1722,6 +1722,8 @@ func _test_floor_painter() -> void:
 		check(layer != null and not layer.get_used_cells().is_empty(), "layer tem células pintadas")
 		check(layer.z_index == -10, "layer fica abaixo do desenho (z_index -10)")
 		check(layer.tile_set.tile_size == Vector2i(512, 512), "piso HD cobre 512 px por tile")
+		check(is_equal_approx(FloorPainter.CELL_SIZE * FloorPainter.SCALE, 200.0),
+			"atlas HD 1024 px cobre 400 px de mundo")
 	else:
 		check(layer == null, "sem atlas FloorPainter devolve null (fallback)")
 		check(host.get_child_count() == 0, "sem atlas nenhum layer é adicionado")
@@ -1826,8 +1828,10 @@ func _test_lote2_infrastructure() -> void:
 		"UiSkin preserva a skin atual como fallback da arte gótica")
 	if UiSkin.is_using_gothic_ui():
 		var gothic_panel := UiSkin.panel_style("panel") as StyleBoxTexture
-		check(gothic_panel != null and gothic_panel.texture_margin_left == 200.0
-			and gothic_panel.texture_margin_top == 160.0,
+		check(gothic_panel != null and gothic_panel.texture_margin_left == 64.0
+			and gothic_panel.texture_margin_right == 64.0
+			and gothic_panel.texture_margin_top == 52.0
+			and gothic_panel.texture_margin_bottom == 52.0,
 			"painel gótico usa margens 9-slice do guia")
 	check(Fx.has("slash_arc"), "VFX de arco tem definição")
 	check(Fx.has("hurt_flash"), "VFX de dano tem definição")

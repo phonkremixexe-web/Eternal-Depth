@@ -12,7 +12,7 @@ extends CanvasLayer
 @onready var help_bar: Panel = $HelpBar
 @onready var help_bar_overlay: ColorRect = $HelpBarOverlay
 @onready var minimap: DungeonMinimap = $Minimap
-@onready var minimap_frame: TextureRect = $MinimapFrame
+@onready var minimap_frame: Panel = $MinimapFrame
 @onready var toast_label: Label = $ToastLabel
 
 var player_ref: PlayerCharacter
@@ -31,16 +31,25 @@ func _ready() -> void:
 	help_bar.add_theme_stylebox_override("panel", help_bar_style)
 	help_bar.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	help_bar_overlay.color = Color(0.0, 0.0, 0.0, 0.35)
-	minimap_frame.texture = load(UiSkin.GOTHIC_ROOT.path_join("moldura_minimapa.png")) as Texture2D
-	minimap_frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	var minimap_texture := load(UiSkin.GOTHIC_ROOT.path_join("moldura_minimapa.png")) as Texture2D
+	var minimap_style := StyleBoxTexture.new()
+	minimap_style.texture = minimap_texture
+	minimap_style.texture_margin_left = 84.0
+	minimap_style.texture_margin_right = 84.0
+	minimap_style.texture_margin_top = 84.0
+	minimap_style.texture_margin_bottom = 84.0
+	minimap_style.draw_center = true
+	minimap_frame.add_theme_stylebox_override("panel", minimap_style)
 	minimap_frame.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	panel.position = Vector2(16.0, 16.0)
+	panel.size = Vector2(300.0, minf(panel.get_combined_minimum_size().y, 384.0))
 	if GameState.large_font:
-		panel.scale = Vector2(1.25, 1.25)
+		panel.scale = Vector2.ONE
 	var viewport_width := get_viewport().get_visible_rect().size.x
-	minimap_frame.position = Vector2(viewport_width - 296.0, 0.0)
-	minimap_frame.size = Vector2(280.0, 280.0)
-	minimap.position = Vector2(viewport_width - 272.0, 36.0)
-	minimap.size = Vector2(232.0, 204.0)
+	minimap_frame.position = Vector2(viewport_width - 256.0, 0.0)
+	minimap_frame.size = Vector2(240.0, 240.0)
+	minimap.position = Vector2(viewport_width - 236.0, 20.0)
+	minimap.size = Vector2(208.0, 208.0)
 	help_label.text = InputBindings.help_line()
 	GameState.player_stats_changed.connect(_refresh)
 	GameState.inventory_changed.connect(_refresh)
