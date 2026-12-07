@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+skill_id = "quick_shot"
+display_name = "Tiro Certeiro"
+description = "Um disparo que desacelera o inimigo mais próximo."
+skill_type = "projectile"
+damage_multiplier = 1.5
+cooldown = 2.0
+range = 300.0
+radius = 48.0
+unlock_level = 1
+status_id = "slow"
+status_duration = 3.0
+status_power = 0

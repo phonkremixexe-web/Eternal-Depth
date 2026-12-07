@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+skill_id = "arcane_bolt"
+display_name = "Projétil Arcano"
+description = "Concentra energia e atinge o inimigo mais próximo."
+skill_type = "projectile"
+damage_multiplier = 1.65
+cooldown = 1.8
+range = 280.0
+radius = 48.0
+unlock_level = 1
+status_id = "burn"
+status_duration = 2.5
+status_power = 0

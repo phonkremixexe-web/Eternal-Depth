@@ -1,0 +1,37 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/character_sheet.gd" id="1_cs"]
+[ext_resource type="Theme" path="res://resources/themes/hud_theme.tres" id="2_theme"]
+
+[node name="CharacterSheet" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_cs")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+color = Color(0.03, 0.04, 0.06, 0.85)
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 0
+
+[node name="Center" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(680, 700)
+theme = ExtResource("2_theme")
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Scroll" type="ScrollContainer" parent="Center/Panel/Margin"]
+custom_minimum_size = Vector2(640, 676)
+horizontal_scroll_mode = 0
+
+[node name="Content" type="VBoxContainer" parent="Center/Panel/Margin/Scroll"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 4

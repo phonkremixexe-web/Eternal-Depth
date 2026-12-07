@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+skill_id = "shadow_step"
+display_name = "Passo Sombrio"
+description = "Some por um instante e reaparece atrás do alvo com um golpe atordoador."
+skill_type = "melee"
+damage_multiplier = 2.2
+cooldown = 5.0
+range = 120.0
+radius = 48.0
+unlock_level = 1
+status_id = "stun"
+status_duration = 0.8
+status_power = 0

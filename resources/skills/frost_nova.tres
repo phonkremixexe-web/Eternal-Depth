@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+skill_id = "frost_nova"
+display_name = "Nova Gélida"
+description = "Uma explosão de gelo ao redor do mago."
+skill_type = "area"
+damage_multiplier = 1.1
+cooldown = 5.0
+range = 100.0
+radius = 115.0
+unlock_level = 1
+status_id = "slow"
+status_duration = 3.0
+status_power = 0

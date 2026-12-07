@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="BalanceData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/balance_data.gd" id="1_htn37"]
+
+[resource]
+script = ExtResource("1_htn37")
+archetypes = Array[Dictionary]([{
+"damage": 7,
+"health": 42,
+"id": "rastejante",
+"sprite_id": "1_thug",
+"name": "Rastejante",
+"ranged": false,
+"speed": 68.0,
+"tint": Color(0.6117647, 0.34901962, 0.28627452, 1),
+"xp": 24
+}, {
+"damage": 10,
+"health": 58,
+"id": "saqueador",
+"sprite_id": "2_survivor",
+"name": "Saqueador",
+"ranged": false,
+"speed": 92.0,
+"tint": Color(0.7176471, 0.48235294, 0.25882354, 1),
+"xp": 34
+}, {
+"damage": 13,
+"health": 48,
+"id": "cultista",
+"sprite_id": "1_thug",
+"name": "Cultista",
+"ranged": false,
+"speed": 58.0,
+"tint": Color(0.4745098, 0.3764706, 0.6666667, 1),
+"xp": 38
+}, {
+"damage": 9,
+"health": 40,
+"id": "atirador",
+"sprite_id": "2_survivor",
+"name": "Atirador",
+"ranged": true,
+"speed": 62.0,
+"tint": Color(0.65882355, 0.4627451, 0.24705882, 1),
+"xp": 40
+}])
+boss = {
+"damage": 20,
+"health": 520,
+"name": "O Guardião Abissal",
+"ranged": false,
+"speed": 48.0,
+"tint": Color(0.64705884, 0.1764706, 0.34509805, 1),
+"xp": 260
+}
+boss_alt = {
+"damage": 22,
+"health": 460,
+"name": "A Ceifadora do Abismo",
+"ranged": false,
+"speed": 62.0,
+"tint": Color(0.48235294, 0.29411766, 0.8392157, 1),
+"xp": 280
+}

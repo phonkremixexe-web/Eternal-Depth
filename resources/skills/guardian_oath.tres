@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+skill_id = "guardian_oath"
+display_name = "Juramento do Guardião"
+description = "Um golpe de escudo que atordoa tudo ao redor."
+skill_type = "area"
+damage_multiplier = 1.25
+cooldown = 7.0
+range = 110.0
+radius = 92.0
+unlock_level = 1
+status_id = "stun"
+status_duration = 1.2
+status_power = 0

@@ -1,0 +1,160 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="1_pm"]
+[ext_resource type="Theme" path="res://resources/themes/hud_theme.tres" id="2_theme"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+layer = 25
+script = ExtResource("1_pm")
+
+[node name="Root" type="Control" parent="."]
+theme = ExtResource("2_theme")
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Backdrop" type="ColorRect" parent="Root"]
+color = Color(0.02, 0.03, 0.05, 0.78)
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Center" type="CenterContainer" parent="Root"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Root/Center"]
+custom_minimum_size = Vector2(520, 0)
+
+[node name="Margin" type="MarginContainer" parent="Root/Center/Panel"]
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="Box" type="VBoxContainer" parent="Root/Center/Panel/Margin"]
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Root/Center/Panel/Margin/Box"]
+text = "PAUSA"
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.909804, 0.85098, 0.690196, 1)
+horizontal_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="Root/Center/Panel/Margin/Box"]
+text = "Continuar"
+custom_minimum_size = Vector2(0, 32)
+
+[node name="OptionsButton" type="Button" parent="Root/Center/Panel/Margin/Box"]
+text = "Opções"
+custom_minimum_size = Vector2(0, 32)
+
+[node name="ControlsButton" type="Button" parent="Root/Center/Panel/Margin/Box"]
+text = "Controles"
+custom_minimum_size = Vector2(0, 32)
+
+[node name="TasksButton" type="Button" parent="Root/Center/Panel/Margin/Box"]
+text = "Tarefas diárias"
+custom_minimum_size = Vector2(0, 32)
+
+[node name="CreditsButton" type="Button" parent="Root/Center/Panel/Margin/Box"]
+text = "Créditos"
+custom_minimum_size = Vector2(0, 32)
+
+[node name="BestiaryButton" type="Button" parent="Root/Center/Panel/Margin/Box"]
+text = "Bestiário"
+custom_minimum_size = Vector2(0, 32)
+
+[node name="BackSelectButton" type="Button" parent="Root/Center/Panel/Margin/Box"]
+text = "Voltar à seleção"
+custom_minimum_size = Vector2(0, 32)
+
+[node name="QuitButton" type="Button" parent="Root/Center/Panel/Margin/Box"]
+text = "Sair do jogo"
+custom_minimum_size = Vector2(0, 32)
+
+[node name="OptionsPanel" type="VBoxContainer" parent="Root/Center/Panel/Margin/Box"]
+visible = false
+theme_override_constants/separation = 6
+
+[node name="SfxLabel" type="Label" parent="Root/Center/Panel/Margin/Box/OptionsPanel"]
+text = "Efeitos"
+theme_override_font_sizes/font_size = 13
+
+[node name="SfxSlider" type="HSlider" parent="Root/Center/Panel/Margin/Box/OptionsPanel"]
+min_value = 0.0
+max_value = 1.0
+step = 0.05
+custom_minimum_size = Vector2(300, 20)
+
+[node name="MusicLabel" type="Label" parent="Root/Center/Panel/Margin/Box/OptionsPanel"]
+text = "Música"
+theme_override_font_sizes/font_size = 13
+
+[node name="MusicSlider" type="HSlider" parent="Root/Center/Panel/Margin/Box/OptionsPanel"]
+min_value = 0.0
+max_value = 1.0
+step = 0.05
+custom_minimum_size = Vector2(300, 20)
+
+[node name="ReduceMotionCheck" type="CheckButton" parent="Root/Center/Panel/Margin/Box/OptionsPanel"]
+text = "Movimento reduzido (acessibilidade)"
+
+[node name="LargeFontCheck" type="CheckButton" parent="Root/Center/Panel/Margin/Box/OptionsPanel"]
+text = "Fonte grande (acessibilidade)"
+
+[node name="ControlsPanel" type="VBoxContainer" parent="Root/Center/Panel/Margin/Box"]
+visible = false
+theme_override_constants/separation = 6
+
+[node name="Scroll" type="ScrollContainer" parent="Root/Center/Panel/Margin/Box/ControlsPanel"]
+custom_minimum_size = Vector2(470, 280)
+horizontal_scroll_mode = 0
+
+[node name="ControlsRows" type="VBoxContainer" parent="Root/Center/Panel/Margin/Box/ControlsPanel/Scroll"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="CaptureLabel" type="Label" parent="Root/Center/Panel/Margin/Box/ControlsPanel"]
+visible = false
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.94902, 0.85098, 0.541176, 1)
+horizontal_alignment = 1
+
+[node name="ResetControlsButton" type="Button" parent="Root/Center/Panel/Margin/Box/ControlsPanel"]
+text = "Restaurar padrão"
+custom_minimum_size = Vector2(0, 32)
+
+[node name="TasksPanel" type="VBoxContainer" parent="Root/Center/Panel/Margin/Box"]
+visible = false
+theme_override_constants/separation = 4
+
+[node name="TasksLabel" type="Label" parent="Root/Center/Panel/Margin/Box/TasksPanel"]
+autowrap_mode = 2
+custom_minimum_size = Vector2(470, 0)
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.811765, 0.890196, 1, 1)
+
+[node name="CreditsPanel" type="VBoxContainer" parent="Root/Center/Panel/Margin/Box"]
+visible = false
+theme_override_constants/separation = 4
+
+[node name="CreditsLabel" type="Label" parent="Root/Center/Panel/Margin/Box/CreditsPanel"]
+autowrap_mode = 2
+custom_minimum_size = Vector2(470, 0)
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.811765, 0.890196, 1, 1)
+
+[node name="BestiaryPanel" type="VBoxContainer" parent="Root/Center/Panel/Margin/Box"]
+visible = false
+theme_override_constants/separation = 4
+
+[node name="BestiaryLabel" type="Label" parent="Root/Center/Panel/Margin/Box/BestiaryPanel"]
+autowrap_mode = 2
+custom_minimum_size = Vector2(470, 0)
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.811765, 0.890196, 1, 1)
+
+[node name="Hint" type="Label" parent="Root/Center/Panel/Margin/Box"]
+text = "Esc fecha | role a lista de teclas | conflitos trocam teclas | tudo salva ao fechar"
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.560784, 0.635294, 0.729412, 1)
+horizontal_alignment = 1

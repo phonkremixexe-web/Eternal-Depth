@@ -1,0 +1,481 @@
+{
+  "version": 1,
+  "updated": "2026-12-06",
+  "notes": "Registro de licenças dos assets de terceiros. status=imported exige paths existentes; status=planned ainda não entrou no build. licenses aceitas: cc0, cc-by, custom-commercial, engine. Qualquer outra coisa bloqueia o build.",
+  "packs": [
+    {
+      "id": "smallscaleint_8dir",
+      "name": "8 Directional Top-Down Character Pack",
+      "author": "SmallScaleInt",
+      "license": "custom-commercial",
+      "license_url": "https://smallscaleint.itch.io/8-directional-top-down-character-pack",
+      "url": "https://smallscaleint.itch.io/8-directional-top-down-character-pack",
+      "requires_credit": false,
+      "modified": true,
+      "status": "imported",
+      "paths": [
+        "res://assets/characters/hero",
+        "res://assets/characters/enemies"
+      ],
+      "notes": "Licença comercial do pack; guardar comprovante fora do repositório. Herói e inimigos atuais."
+    },
+    {
+      "id": "dotplays_pixel_burst",
+      "name": "Pixel Burst VFX",
+      "author": "Dotplays",
+      "license": "custom-commercial",
+      "license_url": "https://dotplays.itch.io/pixel-burst-vfx",
+      "url": "https://dotplays.itch.io/pixel-burst-vfx",
+      "requires_credit": false,
+      "modified": false,
+      "status": "imported",
+      "paths": [
+        "res://assets/vfx/pixel-burst-vfx-free"
+      ],
+      "notes": "VFX do Dotplays importado no Godot; a fonte original não é redistribuída."
+    },
+    {
+      "id": "northleaf_impact",
+      "name": "Free Pixel VFX Explosion Hit Spark",
+      "author": "Northleaf Studio",
+      "license": "custom-commercial",
+      "license_url": "https://northleafstudio.itch.io/free-pixel-vfx-explosion-hit-spark",
+      "url": "https://northleafstudio.itch.io/free-pixel-vfx-explosion-hit-spark",
+      "requires_credit": false,
+      "modified": false,
+      "status": "imported",
+      "paths": [
+        "res://assets/vfx/Northleaf-Pixel-VFX-FREE",
+        "res://assets/vfx/Northleaf-VFX-Godot4-FREE"
+      ],
+      "notes": "VFX com SpriteFrames e GIFs importados no Godot."
+    },
+    {
+      "id": "scrappy_pixel_burst",
+      "name": "Pixel Burst FX Lite",
+      "author": "Scrappy Studio",
+      "license": "cc0",
+      "license_url": "https://scrappystudio.itch.io/pixel-burst-fx-lite",
+      "url": "https://scrappystudio.itch.io/pixel-burst-fx-lite",
+      "requires_credit": false,
+      "modified": false,
+      "status": "planned",
+      "paths": [
+        "res://assets/vfx/scrappy_pixel_burst"
+      ],
+      "notes": "CC0; sem obrigação de crédito."
+    },
+    {
+      "id": "frakassets_magic",
+      "name": "Free Magic Effects",
+      "author": "Frakassets",
+      "license": "cc-by",
+      "license_url": "https://frakassets.itch.io/free-magic-effects",
+      "url": "https://frakassets.itch.io/free-magic-effects",
+      "requires_credit": true,
+      "modified": false,
+      "status": "planned",
+      "paths": [
+        "res://assets/vfx/frakassets_magic"
+      ],
+      "notes": "Crédito obrigatório: 'Frakassets'. Inclui instruções Godot 4."
+    },
+    {
+      "id": "jasontomlee_slashfx",
+      "name": "SlashFX",
+      "author": "Jason Tomlee",
+      "license": "cc-by",
+      "license_url": "https://jasontomlee.itch.io/slashfx",
+      "url": "https://jasontomlee.itch.io/slashfx",
+      "requires_credit": true,
+      "modified": true,
+      "status": "planned",
+      "paths": [
+        "res://assets/vfx/jasontomlee_slash"
+      ],
+      "notes": "Atribuição obrigatória; ajustar cor/tamanho do arco."
+    },
+    {
+      "id": "binbun_transitions",
+      "name": "Godot Modular Transitions",
+      "author": "Binbun3D",
+      "license": "cc0",
+      "license_url": "https://binbun3d.itch.io/godot-modular-transitions",
+      "url": "https://binbun3d.itch.io/godot-modular-transitions",
+      "requires_credit": false,
+      "modified": true,
+      "status": "planned",
+      "paths": [
+        "res://assets/vfx/binbun_transitions"
+      ],
+      "notes": "Shader 2D; manter apenas o necessário no build."
+    },
+    {
+      "id": "synapse_portal",
+      "name": "Pixel Portal FX Pack (free)",
+      "author": "Synapse Forge",
+      "license": "custom-commercial",
+      "license_url": "https://synapse-forge.itch.io/pixel-portal-fx-pack-free-2d-animated-portal-asset",
+      "url": "https://synapse-forge.itch.io/pixel-portal-fx-pack-free-2d-animated-portal-asset",
+      "requires_credit": false,
+      "modified": false,
+      "status": "planned",
+      "paths": [
+        "res://assets/vfx/synapse_portal"
+      ],
+      "notes": "Portal da escada/chefe."
+    },
+    {
+      "id": "skulitom_fx_sounds",
+      "name": "Free Pixel FX and Sounds for Jams",
+      "author": "Skulitom",
+      "license": "cc0",
+      "license_url": "https://skulitom.itch.io/free-pixel-fx-and-sounds-for-jams",
+      "url": "https://skulitom.itch.io/free-pixel-fx-and-sounds-for-jams",
+      "requires_credit": false,
+      "modified": true,
+      "status": "planned",
+      "paths": [
+        "res://assets/audio/sfx/skulitom",
+        "res://assets/audio/music/skulitom"
+      ],
+      "notes": "Música usa soundfont com aviso MIT; manter o aviso junto do pack."
+    },
+    {
+      "id": "hormelz_knight",
+      "name": "8 Directional Knight",
+      "author": "Hormelz",
+      "license": "cc0",
+      "license_url": "https://hormelz.itch.io/8-directional-knight",
+      "url": "https://hormelz.itch.io/8-directional-knight",
+      "requires_credit": false,
+      "modified": true,
+      "status": "planned",
+      "paths": [
+        "res://assets/characters/npcs/hormelz_knight"
+      ],
+      "notes": "33 animações; canvas 256 px, reduzir para ~46 px de altura."
+    },
+    {
+      "id": "bitcrawl",
+      "name": "Bitcrawl Free Pixelart Assets",
+      "author": "aamatniekss",
+      "license": "custom-commercial",
+      "license_url": "https://aamatniekss.itch.io/bitcrawl-free-pixelart-assets",
+      "url": "https://aamatniekss.itch.io/bitcrawl-free-pixelart-assets",
+      "requires_credit": true,
+      "modified": true,
+      "status": "planned",
+      "paths": [
+        "res://assets/tilesets/dungeon/bitcrawl",
+        "res://assets/props/bitcrawl"
+      ],
+      "notes": "Crédito apreciado; não redistribuir os arquivos-fonte."
+    },
+    {
+      "id": "sova_topdown",
+      "name": "Free Top Down Asset Pack",
+      "author": "Sova Digital",
+      "license": "custom-commercial",
+      "license_url": "https://sovdigital.itch.io/free-top-down-asset-pack",
+      "url": "https://sovdigital.itch.io/free-top-down-asset-pack",
+      "requires_credit": true,
+      "modified": true,
+      "status": "planned",
+      "paths": [
+        "res://assets/props/sova",
+        "res://assets/characters/npcs/sova"
+      ],
+      "notes": "Ler LICENSE.txt do pack antes de importar; arte HD."
+    },
+    {
+      "id": "kbpixelart_npcs",
+      "name": "Medieval NPC Pack (P1 + P2)",
+      "author": "KBPixelArt",
+      "license": "custom-commercial",
+      "license_url": "https://kbpixelart.itch.io/medieval-npc-pack-p1",
+      "url": "https://kbpixelart.itch.io/medieval-npc-pack-p1",
+      "requires_credit": false,
+      "modified": true,
+      "status": "planned",
+      "paths": [
+        "res://assets/characters/npcs/kbpixelart"
+      ],
+      "notes": "Só entra após confirmar direções no inspect_sprite_pack."
+    },
+    {
+      "id": "dwarf_lands",
+      "name": "Dwarf Lands",
+      "author": "KBPixelArt",
+      "license": "custom-commercial",
+      "license_url": "https://kbpixelart.itch.io/dwarf-lands",
+      "url": "https://kbpixelart.itch.io/dwarf-lands",
+      "requires_credit": false,
+      "modified": true,
+      "status": "planned",
+      "paths": [
+        "res://assets/props/dwarf_lands"
+      ],
+      "notes": "Tiles 48 px; conferir coerência de escala."
+    },
+    {
+      "id": "demon_door",
+      "name": "Demon Door",
+      "author": "jitsukoan",
+      "license": "custom-commercial",
+      "license_url": "https://jitsukoan.itch.io/demon-door",
+      "url": "https://jitsukoan.itch.io/demon-door",
+      "requires_credit": true,
+      "modified": true,
+      "status": "planned",
+      "paths": [
+        "res://assets/props/demon_door"
+      ],
+      "notes": "Crédito a TheRealFusion conforme a página do pack."
+    },
+    {
+      "id": "tommusic_200_sfx",
+      "name": "Free Fantasy 200 SFX Pack",
+      "author": "TomMusic",
+      "license": "custom-commercial",
+      "license_url": "https://tommusic.itch.io/free-fantasy-200-sfx-pack",
+      "url": "https://tommusic.itch.io/free-fantasy-200-sfx-pack",
+      "requires_credit": false,
+      "modified": true,
+      "status": "planned",
+      "paths": [
+        "res://assets/audio/sfx/tommusic",
+        "res://assets/audio/music/tommusic"
+      ],
+      "notes": "Royalty-free; copiar só os cues usados (o pack completo tem 317 MB)."
+    },
+    {
+      "id": "chequeredink_400_sounds",
+      "name": "400+ Sounds Pack",
+      "author": "Chequered Ink",
+      "license": "cc0",
+      "license_url": "https://ci.itch.io/400-sounds-pack",
+      "url": "https://ci.itch.io/400-sounds-pack",
+      "requires_credit": false,
+      "modified": true,
+      "status": "planned",
+      "paths": [
+        "res://assets/audio/sfx/chequered_ink"
+      ],
+      "notes": "CC0; 64 MB + 11 MB de extras, copiar apenas o consumido."
+    },
+    {
+      "id": "squigglyfish_sfx",
+      "name": "Elemental Spells Sampler (SFX)",
+      "author": "SquigglyFish",
+      "license": "cc0",
+      "license_url": "https://squigglyfish.itch.io/godot-elemental-spells-vfx-sfx-sampler",
+      "url": "https://squigglyfish.itch.io/godot-elemental-spells-vfx-sfx-sampler",
+      "requires_credit": false,
+      "modified": true,
+      "status": "planned",
+      "paths": [
+        "res://assets/audio/sfx/squigglyfish"
+      ],
+      "notes": "Só os 30 WAV; os VFX do pack são 3D e ficam fora."
+    },
+    {
+      "id": "jfranci_ability_icons",
+      "name": "Small Ability Icons",
+      "author": "jfranciPX",
+      "license": "custom-commercial",
+      "license_url": "https://jfranci-px.itch.io/small-ability-icons",
+      "url": "https://jfranci-px.itch.io/small-ability-icons",
+      "requires_credit": false,
+      "modified": true,
+      "status": "planned",
+      "paths": [
+        "res://assets/ui/icons/skills"
+      ],
+      "notes": "90 ícones 16×16; renomear para os ids semânticos de IconLibrary."
+    },
+    {
+      "id": "glionox_items16",
+      "name": "Items 16",
+      "author": "Glionox",
+      "license": "custom-commercial",
+      "license_url": "https://glionox.itch.io/items16",
+      "url": "https://glionox.itch.io/items16",
+      "requires_credit": false,
+      "modified": true,
+      "status": "planned",
+      "paths": [
+        "res://assets/ui/icons/items"
+      ],
+      "notes": "1244 ícones 16×16; copiar o subconjunto mapeado em IconLibrary."
+    },
+    {
+      "id": "crusenho_ui_book",
+      "name": "Complete UI Book Styles Pack",
+      "author": "Crusenho",
+      "license": "custom-commercial",
+      "license_url": "https://crusenho.itch.io/complete-ui-book-styles-pack",
+      "url": "https://crusenho.itch.io/complete-ui-book-styles-pack",
+      "requires_credit": false,
+      "modified": true,
+      "status": "planned",
+      "paths": [
+        "res://assets/ui/crusenho"
+      ],
+      "notes": "32×32, 9-slice; começar pelo TravelBook Lite grátis."
+    },
+    {
+      "id": "pimen_fire_02",
+      "name": "Fire Spell Effect 02",
+      "author": "Pimen",
+      "license": "custom-commercial",
+      "license_url": "https://pimen.itch.io/fire-spell-effect-02",
+      "url": "https://pimen.itch.io/fire-spell-effect-02",
+      "requires_credit": false,
+      "modified": true,
+      "status": "imported",
+      "paths": [
+        "res://assets/vfx/pimen_fire"
+      ],
+      "notes": "Pixel art 2D; vira FxDefinition de impacto/explosão."
+    },
+    {
+      "id": "pimen_water_02",
+      "name": "Water Spell Effect 02",
+      "author": "Pimen",
+      "license": "custom-commercial",
+      "license_url": "https://pimen.itch.io/water-spell-effect-02",
+      "url": "https://pimen.itch.io/water-spell-effect-02",
+      "requires_credit": false,
+      "modified": true,
+      "status": "imported",
+      "paths": [
+        "res://assets/vfx/pimen_water"
+      ],
+      "notes": "Projétil e tornado; projétil do Eldrin e hazard de sala."
+    },
+    {
+      "id": "devkidd_fire_1",
+      "name": "Pixel Fire Asset Pack",
+      "author": "Devkidd",
+      "license": "custom-commercial",
+      "license_url": "https://devkidd.itch.io/pixel-fire-asset-pack",
+      "url": "https://devkidd.itch.io/pixel-fire-asset-pack",
+      "requires_credit": false,
+      "modified": true,
+      "status": "imported",
+      "paths": [
+        "res://assets/vfx/devkidd_fire_1"
+      ],
+      "notes": "Chamas 16×32 a 32×48 para tocha e queimadura."
+    },
+    {
+      "id": "devkidd_fire_2",
+      "name": "Pixel Fire Asset Pack 2",
+      "author": "Devkidd",
+      "license": "custom-commercial",
+      "license_url": "https://devkidd.itch.io/pixel-fire-asset-pack-2",
+      "url": "https://devkidd.itch.io/pixel-fire-asset-pack-2",
+      "requires_credit": false,
+      "modified": true,
+      "status": "planned",
+      "paths": [
+        "res://assets/vfx/devkidd_fire_2"
+      ],
+      "notes": "Variações azul/verde/roxa para fogo mágico e fase 2 do chefe."
+    },
+    {
+      "id": "brackeys_vfx",
+      "name": "Brackeys VFX Bundle",
+      "author": "Brackeys Games",
+      "license": "cc0",
+      "license_url": "https://brackeysgames.itch.io/brackeys-vfx-bundle",
+      "url": "https://brackeysgames.itch.io/brackeys-vfx-bundle",
+      "requires_credit": false,
+      "modified": true,
+      "status": "planned",
+      "paths": [
+        "res://assets/vfx/brackeys"
+      ],
+      "notes": "26 MB de flipbooks/spritesheets; pixelar antes de usar."
+    },
+    {
+      "id": "smallscaleint_hd_1",
+      "name": "HD 8-Directional Top-Down Character Pack 1",
+      "author": "SmallScaleInt",
+      "license": "custom-commercial",
+      "license_url": "https://smallscaleint.itch.io/hd-8-directional-top-down-character-pack-1",
+      "url": "https://smallscaleint.itch.io/hd-8-directional-top-down-character-pack-1",
+      "requires_credit": false,
+      "modified": true,
+      "status": "planned",
+      "paths": [
+        "res://assets/characters/enemies/hd",
+        "res://assets/characters/bosses/hd",
+        "res://assets/characters/npcs/hd"
+      ],
+      "notes": "128×128, mesma ordem de linhas do pack base; Knight grátis valida o pipeline."
+    },
+    {
+      "id": "xzany_npc",
+      "name": "NPC Characters 2D Pixel Art",
+      "author": "Xzany",
+      "license": "custom-commercial",
+      "license_url": "https://xzany.itch.io/npc-characters-2d-pixel-art",
+      "url": "https://xzany.itch.io/npc-characters-2d-pixel-art",
+      "requires_credit": false,
+      "modified": true,
+      "status": "planned",
+      "paths": [
+        "res://assets/characters/npcs/xzany"
+      ],
+      "notes": "3 NPCs parados com cenário embutido; usar via DungeonNpc.setup_static()."
+    },
+    {
+      "id": "atomicrealm_mini_dungeon",
+      "name": "Mini Dungeon Tileset",
+      "author": "Atomic Realm",
+      "license": "custom-commercial",
+      "license_url": "https://atomicrealm.itch.io/mini-dungeon-tileset",
+      "url": "https://atomicrealm.itch.io/mini-dungeon-tileset",
+      "requires_credit": false,
+      "modified": true,
+      "status": "imported",
+      "paths": [
+        "res://assets/tilesets/dungeon/atomic",
+        "res://assets/props/atomic"
+      ],
+      "notes": "Tier PLUS US$ 7,99 para tiles+props+chefes; piso visual em 2×."
+    },
+    {
+      "id": "wenrexa_cursors4",
+      "name": "Magic Cursors 4",
+      "author": "Wenrexa",
+      "license": "cc0",
+      "license_url": "https://wenrexa.itch.io/cursors4",
+      "url": "https://wenrexa.itch.io/cursors4",
+      "requires_credit": false,
+      "modified": true,
+      "status": "planned",
+      "paths": [
+        "res://assets/ui/cursors/wenrexa"
+      ],
+      "notes": "CC0; usar um cursor de 32 px reduzido, estilo HD opcional."
+    },
+    {
+      "id": "foozle_rpg_ui",
+      "name": "RPG UI Set 1",
+      "author": "Foozle",
+      "license": "cc0",
+      "license_url": "https://foozlecc.itch.io/rpg-ui-set-1",
+      "url": "https://foozlecc.itch.io/rpg-ui-set-1",
+      "requires_credit": false,
+      "modified": true,
+      "status": "planned",
+      "paths": [
+        "res://assets/ui/foozle"
+      ],
+      "notes": "CC0; HUD pintada estilo Diablo, candidata a StyleBoxTexture 9-slice se a direção de arte mudar."
+    }
+  ]
+}

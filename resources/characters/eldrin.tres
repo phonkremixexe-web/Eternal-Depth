@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CharacterClassData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_class_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+class_id = "eldrin"
+display_name = "Eldrin — O Último Mago"
+backstory = "Após décadas estudando textos proibidos, Eldrin encontrou uma pista sobre a origem da imortalidade e entrou na masmorra para provar sua teoria."
+role = "Mago / dano à distância"
+base_health = 85
+base_damage = 42
+move_speed = 180.0
+basic_attack_type = "projectile"
+basic_attack_range = 340.0
+basic_attack_cooldown = 0.72
+basic_attack_color = Color(0.45, 0.78, 1, 1)
+starting_attributes = {
+"strength": 3,
+"agility": 5,
+"defense": 4,
+"vitality": 5
+}
+primary_color = Color(0.25, 0.36, 0.58, 1)
+secondary_color = Color(0.45, 0.78, 0.94, 1)
+starting_skill_ids = PackedStringArray("arcane_bolt", "frost_nova")

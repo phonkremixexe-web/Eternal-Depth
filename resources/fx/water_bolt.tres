@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FxDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/fx_definition.gd" id="1_fx"]
+[ext_resource type="SpriteFrames" path="res://assets/vfx/pimen_water/waterball_impact_frames.tres" id="2_frames"]
+
+[resource]
+script = ExtResource("1_fx")
+id = "water_bolt"
+frames = ExtResource("2_frames")
+animation = "default"
+frame_scale = Vector2(1.0, 1.0)
+offset = Vector2(0, 0)
+rotate_to_direction = true
+z_index = 7
+sound_cue = ""

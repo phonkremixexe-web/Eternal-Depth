@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CharacterClassData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_class_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+class_id = "lyra"
+display_name = "Lyra — A Sombra"
+backstory = "Criada entre becos e perdas, Lyra acredita que o tesouro da masmorra pode devolver a liberdade que lhe foi roubada."
+role = "Assassina / crítico e mobilidade"
+base_health = 95
+base_damage = 35
+move_speed = 220.0
+basic_attack_type = "melee"
+basic_attack_range = 68.0
+basic_attack_cooldown = 0.28
+basic_attack_color = Color(0.65, 0.95, 0.73, 1)
+starting_attributes = {
+"strength": 5,
+"agility": 9,
+"defense": 4,
+"vitality": 5
+}
+primary_color = Color(0.28, 0.25, 0.34, 1)
+secondary_color = Color(0.56, 0.72, 0.65, 1)
+starting_skill_ids = PackedStringArray("quick_slash", "shadow_step")

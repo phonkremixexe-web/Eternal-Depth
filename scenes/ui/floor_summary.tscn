@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/floor_summary.gd" id="1_summary"]
+[ext_resource type="Theme" path="res://resources/themes/hud_theme.tres" id="2_theme"]
+
+[node name="FloorSummary" type="CanvasLayer"]
+layer = 15
+script = ExtResource("1_summary")
+
+[node name="Panel" type="PanelContainer" parent="."]
+theme = ExtResource("2_theme")
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Box" type="VBoxContainer" parent="Panel/Margin"]
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="Panel/Margin/Box"]
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="Panel/Margin/Box"]
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+
+[node name="HintLabel" type="Label" parent="Panel/Margin/Box"]
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1

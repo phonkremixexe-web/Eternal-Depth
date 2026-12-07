@@ -1,0 +1,9 @@
+/.godot/
+/.export/
+/build/
+*.tmp
+*.bak
+/projectsafe.pid
+/smoke_rerun.log
+/temp_credits_gen.gd
+/temp_credits_gen.gd.uid

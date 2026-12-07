@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CharacterClassData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_class_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+class_id = "kael"
+display_name = "Kael — O Guardião"
+backstory = "Depois de perder seu reino, Kael entrou na masmorra para encontrar o Elixir e salvar a irmã, cuja doença os curandeiros não conseguem explicar."
+role = "Guardião / combate próximo"
+base_health = 155
+base_damage = 22
+move_speed = 180.0
+basic_attack_type = "melee"
+basic_attack_range = 92.0
+basic_attack_cooldown = 0.58
+basic_attack_color = Color(0.78, 0.85, 1, 1)
+starting_attributes = {
+"strength": 7,
+"agility": 4,
+"defense": 8,
+"vitality": 8
+}
+primary_color = Color(0.28, 0.39, 0.57, 1)
+secondary_color = Color(0.78, 0.71, 0.55, 1)
+starting_skill_ids = PackedStringArray("shield_bash", "guardian_oath")

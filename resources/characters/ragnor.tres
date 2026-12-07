@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CharacterClassData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_class_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+class_id = "ragnor"
+display_name = "Ragnor — O Exilado"
+backstory = "Expulso de sua tribo, Ragnor busca uma segunda chance. Acredita que, nas profundezas, encontrará força para proteger quem ainda pode salvar."
+role = "Patrulheiro / alcance e sobrevivência"
+base_health = 110
+base_damage = 29
+move_speed = 200.0
+basic_attack_type = "projectile"
+basic_attack_range = 300.0
+basic_attack_cooldown = 0.48
+basic_attack_color = Color(0.95, 0.76, 0.39, 1)
+starting_attributes = {
+"strength": 6,
+"agility": 8,
+"defense": 5,
+"vitality": 6
+}
+primary_color = Color(0.30, 0.43, 0.31, 1)
+secondary_color = Color(0.78, 0.69, 0.48, 1)
+starting_skill_ids = PackedStringArray("quick_shot", "spear_trap")
