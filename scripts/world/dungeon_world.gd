@@ -21,6 +21,10 @@ const ALTAR_DURATION := 75.0
 const ALTAR_HEALTH_COST := 0.2
 const ALTAR_IDS: Array[String] = ["furia", "guarda", "vento"]
 const STAIRS_REACH := 96.0
+const HD_WALL := "res://assets/props/caju_hd/parede_pedra_hd.png"
+const HD_GATE := "res://assets/props/caju_hd/portao_grade.png"
+const HD_TORCH := "res://assets/props/caju_hd/tocha_parede.png"
+const HD_LIGHT := "res://assets/props/caju_hd/luz_radial.png"
 
 var generator := DungeonGenerator.new()
 var player: PlayerCharacter
@@ -51,6 +55,8 @@ var balance: BalanceData
 var current_room: int = -1
 var toast_cooldown := 0.0
 var loot_rng := RandomNumberGenerator.new()
+var _torch_lights: Array[PointLight2D] = []
+var _torch_clock := 0.0
 
 func _ready() -> void:
 	add_to_group("dungeon_world")
@@ -69,6 +75,7 @@ func _ready() -> void:
 	props_root = Node2D.new()
 	props_root.name = "Props"
 	add_child(props_root)
+	_setup_hd_atmosphere()
 	_discover_enemy_sprites()
 	_generate_floor()
 	floor_layer = FloorPainter.paint(self, rooms, corridors, floor_seed)
@@ -76,9 +83,22 @@ func _ready() -> void:
 	PropPlacement.populate(props_root, rooms, doors, floor_seed)
 	_spawn_player()
 	_populate_floor()
+	PropPlacement.populate_hero_props(self, rooms, chests, altars, floor_seed)
 	GameState.loot_message.connect(_on_loot_message)
 	AudioDirector.play_music("explore")
 	GameState.loot_message.emit("Masmorra gerada com a semente %d." % floor_seed)
+
+func _process(delta: float) -> void:
+	if _torch_lights.is_empty():
+		return
+	_torch_clock += delta
+	for index in range(_torch_lights.size() - 1, -1, -1):
+		var light := _torch_lights[index]
+		if not is_instance_valid(light):
+			_torch_lights.remove_at(index)
+			continue
+		var phase := _torch_clock * (2.1 + float(index % 4) * 0.23) + float(index) * 1.7
+		light.energy = 1.2 + sin(phase) * 0.08 + sin(phase * 2.7) * 0.035
 
 ## Evento do andar escolhido de forma determinística pela seed.
 func _roll_floor_event() -> void:
@@ -166,8 +186,51 @@ func _generate_floor() -> void:
 	for room in rooms:
 		_build_room_walls(room)
 		_build_room_doors(room)
+		_add_hd_room_details(room)
 	_build_key_door()
 	queue_redraw()
+
+func _setup_hd_atmosphere() -> void:
+	var darkness := CanvasModulate.new()
+	darkness.name = "DungeonDarkness"
+	darkness.color = Color(0.42, 0.40, 0.50)
+	add_child(darkness)
+
+func _add_torch(position: Vector2) -> void:
+	if not ResourceLoader.exists(HD_TORCH) or not ResourceLoader.exists(HD_LIGHT):
+		return
+	var sprite := Sprite2D.new()
+	sprite.name = "CajuWallTorch"
+	sprite.texture = load(HD_TORCH) as Texture2D
+	sprite.position = position
+	sprite.scale = Vector2.ONE * (112.0 / maxf(float(sprite.texture.get_height()), 1.0))
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	sprite.z_index = -2
+	props_root.add_child(sprite)
+	var light := PointLight2D.new()
+	light.name = "CajuTorchLight"
+	light.texture = load(HD_LIGHT) as Texture2D
+	light.texture_scale = 4.0
+	light.color = Color(1.0, 0.62, 0.35)
+	light.energy = 1.2
+	light.position = position + Vector2(0, -18)
+	light.shadow_enabled = false
+	props_root.add_child(light)
+	_torch_lights.append(light)
+
+func _add_hd_room_details(room: Dictionary) -> void:
+	var rect: Rect2 = room.get("rect", Rect2())
+	if ResourceLoader.exists(HD_WALL):
+		var wall := Sprite2D.new()
+		wall.name = "CajuNorthWall_%d" % int(room.get("id", 0))
+		wall.texture = load(HD_WALL) as Texture2D
+		wall.position = Vector2(rect.get_center().x, rect.position.y - 12.0)
+		wall.scale = Vector2(rect.size.x / wall.texture.get_width(), 58.0 / wall.texture.get_height())
+		wall.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		wall.z_index = -2
+		props_root.add_child(wall)
+	_add_torch(Vector2(rect.position.x + 72.0, rect.position.y + 36.0))
+	_add_torch(Vector2(rect.end.x - 72.0, rect.position.y + 36.0))
 
 ## Porta trancada: fica fechada até o jogador usar uma chave no lugar.
 func _build_key_door() -> void:
@@ -284,6 +347,9 @@ func _build_room_doors(room: Dictionary) -> void:
 		var vertical_wall: bool = str(side) == "east" or str(side) == "west"
 		var bar_size := Vector2(DungeonGenerator.WALL_THICKNESS, DungeonGenerator.DOOR_WIDTH) if vertical_wall else Vector2(DungeonGenerator.DOOR_WIDTH, DungeonGenerator.WALL_THICKNESS)
 		var rect := Rect2(position - bar_size * 0.5, bar_size)
+		var room_type := str(room.get("type", ""))
+		if room_type == "boss" or room_type == "treasure":
+			_add_hd_gate(position, vertical_wall)
 		# A câmara secreta só se abre quebrando a parede do seu único acesso.
 		if String(room["type"]) == "secret":
 			_build_secret_wall(room, rect, vertical_wall)
@@ -308,6 +374,20 @@ func _build_room_doors(room: Dictionary) -> void:
 			"collider": collider,
 			"closed": false,
 		})
+
+func _add_hd_gate(position: Vector2, vertical_wall: bool) -> void:
+	if not ResourceLoader.exists(HD_GATE):
+		return
+	var gate := Sprite2D.new()
+	gate.name = "CajuGate"
+	gate.texture = load(HD_GATE) as Texture2D
+	gate.position = position
+	gate.scale = Vector2(250.0 / gate.texture.get_width(), 150.0 / gate.texture.get_height())
+	if vertical_wall:
+		gate.rotation = PI * 0.5
+	gate.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	gate.z_index = -1
+	props_root.add_child(gate)
 
 func _build_secret_wall(room: Dictionary, rect: Rect2, vertical_wall: bool) -> void:
 	var wall := BreakableWall.new()
@@ -348,7 +428,7 @@ func _populate_floor() -> void:
 				_spawn_npcs(room)
 				continue
 			"boss":
-				chests.append({"position": _offset_in_room(room, rng, 150.0) + Vector2(-150, 70), "opened": false, "kind": "boss_reward"})
+				chests.append({"position": _offset_in_room(room, rng, 150.0) + Vector2(-150, 70), "opened": false, "kind": "boss_reward", "room": room_id})
 				boss = _spawn_boss(_offset_in_room(room, rng, 130.0), room_id)
 				var boss_center: Vector2 = room["center"]
 				var boss_rect: Rect2 = room["rect"]
@@ -356,10 +436,10 @@ func _populate_floor() -> void:
 				room["enemies_total"] = 1
 				room["enemies_alive"] = 1
 			"secret":
-				chests.append({"position": _offset_in_room(room, rng, 60.0), "opened": false, "kind": "secret_reward"})
+				chests.append({"position": _offset_in_room(room, rng, 60.0), "opened": false, "kind": "secret_reward", "room": room_id})
 				room["cleared"] = true
 			"treasure":
-				chests.append({"position": _offset_in_room(room, rng, 150.0), "opened": false, "kind": "treasure"})
+				chests.append({"position": _offset_in_room(room, rng, 150.0), "opened": false, "kind": "treasure", "room": room_id})
 				if rng.randf() < 0.5:
 					var guard := _spawn_enemy(_offset_in_room(room, rng, 150.0), room_id)
 					room["enemies_total"] = 1
@@ -375,7 +455,7 @@ func _populate_floor() -> void:
 				room["enemies_total"] = enemy_count
 				room["enemies_alive"] = enemy_count
 				if rng.randf() < 0.8:
-					chests.append({"position": _offset_in_room(room, rng, 170.0), "opened": false, "kind": "normal"})
+					chests.append({"position": _offset_in_room(room, rng, 170.0), "opened": false, "kind": "normal", "room": room_id})
 				if rng.randf() < 0.65:
 					_spawn_trap(_offset_in_room(room, rng, 170.0), rng)
 		if room_type != "start":

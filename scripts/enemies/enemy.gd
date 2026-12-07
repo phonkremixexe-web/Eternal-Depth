@@ -178,13 +178,13 @@ func _process_chaser(delta: float) -> void:
 	var distance := global_position.distance_to(target.global_position)
 	if distance > aggro_radius:
 		if global_position.distance_to(home_position) > 48.0:
-			velocity = global_position.direction_to(home_position) * effective_speed() * 0.55
+			velocity = _avoid_hero_props(global_position.direction_to(home_position)) * effective_speed() * 0.55
 		else:
 			velocity = Vector2.ZERO
 		move_and_slide()
 		return
 	if distance > CHASER_REACH * 0.7:
-		velocity = global_position.direction_to(target.global_position) * effective_speed()
+		velocity = _avoid_hero_props(global_position.direction_to(target.global_position)) * effective_speed()
 		move_and_slide()
 	else:
 		velocity = Vector2.ZERO
@@ -205,17 +205,17 @@ func _process_ranged(delta: float) -> void:
 	var distance := global_position.distance_to(target.global_position)
 	if distance > aggro_radius:
 		if global_position.distance_to(home_position) > 48.0:
-			velocity = global_position.direction_to(home_position) * effective_speed() * 0.55
+			velocity = _avoid_hero_props(global_position.direction_to(home_position)) * effective_speed() * 0.55
 		else:
 			velocity = Vector2.ZERO
 		move_and_slide()
 		return
 	aim_direction = global_position.direction_to(target.global_position)
 	if distance < KEEP_DISTANCE:
-		velocity = -aim_direction * effective_speed()
+		velocity = _avoid_hero_props(-aim_direction) * effective_speed()
 		move_and_slide()
 	elif distance > SHOT_RANGE:
-		velocity = aim_direction * effective_speed()
+		velocity = _avoid_hero_props(aim_direction) * effective_speed()
 		move_and_slide()
 	else:
 		velocity = Vector2.ZERO
@@ -264,7 +264,7 @@ func _process_boss(_delta: float) -> void:
 		return
 	var distance := global_position.distance_to(target.global_position)
 	if distance > 300.0:
-		velocity = global_position.direction_to(target.global_position) * effective_speed() * (1.0 + 0.12 * (boss_phase - 1))
+		velocity = _avoid_hero_props(global_position.direction_to(target.global_position)) * effective_speed() * (1.0 + 0.12 * (boss_phase - 1))
 		move_and_slide()
 		return
 	velocity = Vector2.ZERO
@@ -303,6 +303,30 @@ func _has_line_of_sight(other: Node2D) -> bool:
 	var query := PhysicsRayQueryParameters2D.create(global_position, other.global_position, WALL_MASK)
 	query.exclude = [get_rid()]
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
+
+## Desvia suavemente dos props HD sem colis?o r?gida, evitando prender perseguidores.
+func _avoid_hero_props(desired: Vector2) -> Vector2:
+	if desired.is_zero_approx():
+		return desired
+	var steering := desired
+	for prop in get_tree().get_nodes_in_group("hero_prop_obstacles"):
+		if not is_instance_valid(prop):
+			continue
+		var away := global_position - (prop as Node2D).global_position
+		var distance := away.length()
+		var radius := float(prop.get_meta("avoidance_radius", 0.0))
+		var influence := radius + 38.0
+		if distance >= influence:
+			continue
+		if distance < 0.01:
+			away = Vector2.UP
+		else:
+			away /= distance
+		var tangent := Vector2(-away.y, away.x)
+		var side := 1.0 if desired.cross(away) >= 0.0 else -1.0
+		var strength := 1.0 - distance / influence
+		steering += (away * 0.65 + tangent * side * 0.8) * strength
+	return steering.normalized()
 
 ## Ceifadora: arremetida curta (corpo a corpo) ou salva de três projéteis.
 func _start_reaver_attack(distance: float) -> void:
