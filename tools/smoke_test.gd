@@ -6,7 +6,7 @@ extends Node
 
 ## Piso de verificações: se um erro de script abortar uma etapa, o teste falha
 ## em vez de passar com menos checks.
-const MIN_CHECKS := 580
+const MIN_CHECKS := 610
 
 var failures: Array[String] = []
 var checks := 0
@@ -399,6 +399,34 @@ func _test_playable_world() -> void:
 		runtime_class_health.append(world.player.max_health)
 		runtime_class_damage.append(world.player.attack_damage)
 		runtime_attack_ranges.append(world.player.attack_range)
+		if class_data.class_id == "kael":
+			var kael_frames: SpriteFrames = world.player.visual.sprite_frames
+			var kael_directions_ok := kael_frames != null
+			for direction in ["s", "n", "e", "w", "sw", "nw", "ne", "se"]:
+				kael_directions_ok = kael_directions_ok and kael_frames.has_animation("idle_%s" % direction)
+			if kael_directions_ok:
+				kael_directions_ok = (
+					kael_frames.get_frame_texture("idle_s", 0).resource_path.ends_with("kael_sul.png")
+					and kael_frames.get_frame_texture("idle_n", 0).resource_path.ends_with("kael_norte.png")
+					and kael_frames.get_frame_texture("idle_e", 0).resource_path.ends_with("kael_leste.png")
+					and kael_frames.get_frame_texture("idle_w", 0).resource_path.ends_with("kael_oeste.png")
+					and kael_frames.get_frame_texture("idle_sw", 0).resource_path.ends_with("kael_sul.png")
+				)
+			check(kael_directions_ok, "Kael usa os quatro PNGs direcionais HD e fallback diagonal")
+			var kael_world_position: Vector2 = world.player.global_position
+			world.player.visual.apply_still_walk_motion(Vector2.RIGHT, PI / 2.0, true)
+			var kael_walk_motion_ok: bool = (
+				world.player.visual.position.y < 0.0
+				and absf(world.player.visual.rotation) <= deg_to_rad(5.0) + 0.0001
+			)
+			check(kael_walk_motion_ok, "Kael aplica bob e inclinação limitados a 5 graus ao caminhar")
+			world.player.visual.apply_still_walk_motion(Vector2.RIGHT, PI / 2.0, false)
+			check(
+				world.player.visual.position == Vector2.ZERO
+				and is_zero_approx(world.player.visual.rotation)
+				and world.player.global_position == kael_world_position,
+				"idle do Kael retorna ao repouso sem alterar posição real"
+			)
 		check(world.player._class_skill_ids()[0] == class_data.starting_skill_ids[0],
 			"%s aplica sua habilidade na tecla 1" % class_data.class_id)
 	check(runtime_class_health.size() == 4 and runtime_class_health[0] != runtime_class_health[1]
@@ -426,6 +454,8 @@ func _test_playable_world() -> void:
 		add_child(selection_ui)
 		await get_tree().process_frame
 		check(selection_ui.story_label is RichTextLabel, "seletor usa RichTextLabel para descrição da classe")
+		check(selection_ui.portrait_image.visible and selection_ui.portrait_image.texture != null,
+			"seletor mostra o retrato HD do Kael")
 		var selection_text: String = selection_ui.story_label.get_parsed_text()
 		check("VIDA 155" in selection_text and "ATAQUE BÁSICO" in selection_text,
 			"seletor apresenta stats e estilo do ataque em texto legível")
@@ -1674,6 +1704,8 @@ func _test_floor_painter() -> void:
 	# PNGs soltos/spritesheets não são uma configuração de tileset para pintura.
 	var has_atlas := FloorPainter.has_atlas()
 	check(has_atlas, "atlas de piso curado está configurado (FloorPainter ativo)")
+	check(FloorPainter._find_atlas() == FloorPainter.HD_FLOOR, "piso HD Caju é a fonte ativa")
+	check(FileAccess.file_exists(FloorPainter.HD_NORMAL), "normal map do piso HD está disponível")
 	var host := Node2D.new()
 	add_child(host)
 	var gen := DungeonGenerator.new()
@@ -1689,6 +1721,7 @@ func _test_floor_painter() -> void:
 		check(layer != null, "FloorPainter cria layer quando há atlas")
 		check(layer != null and not layer.get_used_cells().is_empty(), "layer tem células pintadas")
 		check(layer.z_index == -10, "layer fica abaixo do desenho (z_index -10)")
+		check(layer.tile_set.tile_size == Vector2i(512, 512), "piso HD cobre 512 px por tile")
 	else:
 		check(layer == null, "sem atlas FloorPainter devolve null (fallback)")
 		check(host.get_child_count() == 0, "sem atlas nenhum layer é adicionado")
@@ -1786,8 +1819,16 @@ func _test_lote2_infrastructure() -> void:
 	check(UiSkin.panel_style("panel") != null, "UiSkin monta o painel")
 	check(UiSkin.button_style("normal") != null, "UiSkin monta o botão")
 	check(UiSkin.panel_style("panel").get_content_margin(SIDE_LEFT) > 0.0, "painel tem margem de conteúdo")
-	check(UiSkin.is_using_texture() == UiSkin.texture_available(UiSkin.TEXTURE_ROOT.path_join("panel.png")),
-		"UiSkin usa textura só quando o pack existe")
+	check(UiSkin.is_using_gothic_ui() == UiSkin.texture_available(UiSkin.GOTHIC_PANEL),
+		"UiSkin detecta o painel gótico somente quando o pack existe")
+	check(UiSkin.is_using_texture() == (UiSkin.is_using_gothic_ui()
+		or UiSkin.texture_available(UiSkin.TEXTURE_ROOT.path_join("panel.png"))),
+		"UiSkin preserva a skin atual como fallback da arte gótica")
+	if UiSkin.is_using_gothic_ui():
+		var gothic_panel := UiSkin.panel_style("panel") as StyleBoxTexture
+		check(gothic_panel != null and gothic_panel.texture_margin_left == 200.0
+			and gothic_panel.texture_margin_top == 160.0,
+			"painel gótico usa margens 9-slice do guia")
 	check(Fx.has("slash_arc"), "VFX de arco tem definição")
 	check(Fx.has("hurt_flash"), "VFX de dano tem definição")
 	check(Fx.has("shield_break"), "VFX de escudo quebrado tem definição")

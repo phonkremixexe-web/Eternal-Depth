@@ -8,11 +8,13 @@ const CHARACTER_PATHS := [
 	"res://resources/characters/eldrin.tres",
 	"res://resources/characters/ragnor.tres"
 ]
+const KAEL_PORTRAIT_PATH := "res://assets/characters/caju_hd/kael_retrato.png"
 
 var selected_index: int = 0
 var title_label: Label
 var story_label: RichTextLabel
 var role_label: Label
+var portrait_image: TextureRect
 var choose_button: Button
 var character_data: Array[CharacterClassData] = []
 
@@ -33,7 +35,7 @@ func _build_ui() -> void:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(650, 420)
+	panel.custom_minimum_size = Vector2(680, 470)
 	UiSkin.apply_panel(panel)
 	center.add_child(panel)
 	var column := VBoxContainer.new()
@@ -46,12 +48,24 @@ func _build_ui() -> void:
 	role_label = Label.new()
 	role_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(role_label)
+	var character_info := HBoxContainer.new()
+	character_info.add_theme_constant_override("separation", 12)
+	column.add_child(character_info)
+	portrait_image = TextureRect.new()
+	portrait_image.name = "KaelPortrait"
+	portrait_image.custom_minimum_size = Vector2(112, 224)
+	portrait_image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait_image.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	portrait_image.texture = load(KAEL_PORTRAIT_PATH) as Texture2D
+	character_info.add_child(portrait_image)
 	story_label = RichTextLabel.new()
-	story_label.custom_minimum_size = Vector2(580, 100)
+	story_label.custom_minimum_size = Vector2(500, 224)
+	story_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	story_label.fit_content = true
 	story_label.scroll_active = false
 	story_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	column.add_child(story_label)
+	character_info.add_child(story_label)
 	var nav := HBoxContainer.new()
 	nav.alignment = BoxContainer.ALIGNMENT_CENTER
 	column.add_child(nav)
@@ -87,6 +101,7 @@ func _show_selected() -> void:
 		title_label.text = "Nenhum personagem carregado"
 		return
 	var data := character_data[selected_index]
+	portrait_image.visible = data.class_id == "kael" and portrait_image.texture != null
 	title_label.text = data.display_name
 	role_label.text = data.role
 	story_label.clear()

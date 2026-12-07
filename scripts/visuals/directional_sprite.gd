@@ -7,18 +7,26 @@ class_name DirectionalSprite
 
 const STATES: Array[String] = ["idle", "walk", "attack", "die", "hurt", "roll", "block"]
 const LOOPING_STATES: Array[String] = ["idle", "walk", "block"]
+## Diagonais têm empate angular; o setor é atribuído à cardinal anterior na ordem de setores.
+const STILL_CARDINALS: Array[String] = ["s", "s", "w", "w", "n", "n", "e", "e"]
+const STILL_WALK_BOB_RATIO := 0.028
+const STILL_WALK_MAX_LEAN := deg_to_rad(5.0)
 
 var sprite_set: CharacterSpriteSet
 var active := false
 var current_state := "idle"
 var current_direction := 0
 var content_size := Vector2.ZERO
+var _still_direction_offsets: Dictionary = {}
+var _still_target_height := 0.0
 ## Cache de SpriteFrames por folha/fps: cada inimigo reutiliza as mesmas animações.
 static var _frames_cache: Dictionary = {}
 
 func apply(config: CharacterSpriteSet) -> bool:
 	if config == null or config.folder.is_empty():
 		return false
+	_still_direction_offsets.clear()
+	_still_target_height = 0.0
 	var files := _list_images(config.folder)
 	if files.is_empty():
 		return false
@@ -67,6 +75,72 @@ func apply(config: CharacterSpriteSet) -> bool:
 	play_state("idle", Vector2.DOWN)
 	return true
 
+## Carrega quatro poses isoladas como estados idle de oito setores.
+## Os setores diagonais escolhem a cardinal mais próxima com desempate estável.
+func apply_still_directions(paths: Dictionary, target_height: float) -> bool:
+	if target_height <= 0.0:
+		return false
+	var textures: Dictionary = {}
+	var bounds_by_cardinal: Dictionary = {}
+	var max_content_height := 0
+	for cardinal in ["s", "n", "e", "w"]:
+		var path := str(paths.get(cardinal, ""))
+		var texture := load_texture(path)
+		if texture == null:
+			push_warning("Pose direcional ausente: %s" % path)
+			return false
+		var size := Vector2i(texture.get_size())
+		var content := measure_content(texture, size, 0, 0)
+		if content.size.y <= 0:
+			return false
+		textures[cardinal] = texture
+		bounds_by_cardinal[cardinal] = content
+		max_content_height = maxi(max_content_height, content.size.y)
+
+	var frames := SpriteFrames.new()
+	frames.remove_animation("default")
+	_still_direction_offsets.clear()
+	_still_target_height = target_height
+	for sector in range(CharacterSpriteSet.SECTOR_COUNT):
+		var direction := CharacterSpriteSet.sector_name(sector)
+		var cardinal: String = STILL_CARDINALS[sector]
+		var animation := "idle_%s" % direction
+		frames.add_animation(animation)
+		frames.set_animation_loop(animation, true)
+		frames.set_animation_speed(animation, 1.0)
+		frames.add_frame(animation, textures[cardinal] as Texture2D)
+		var texture := textures[cardinal] as Texture2D
+		var bounds := bounds_by_cardinal[cardinal] as Rect2i
+		_still_direction_offsets[direction] = Vector2(
+			0.0, -(float(bounds.end.y) - float(texture.get_height()) * 0.5)
+		)
+
+	sprite_set = null
+	sprite_frames = frames
+	visible = true
+	centered = true
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	scale = Vector2.ONE * (target_height / float(max_content_height))
+	active = true
+	current_state = ""
+	play_state("idle", Vector2.DOWN)
+	return true
+
+## Movimento visual determinístico para poses estáticas: sem alterar posição do personagem.
+func apply_still_walk_motion(screen_direction: Vector2, phase: float, moving: bool) -> void:
+	if _still_direction_offsets.is_empty():
+		return
+	if not moving:
+		position = Vector2.ZERO
+		rotation = 0.0
+		queue_redraw()
+		return
+	var horizontal := clampf(screen_direction.normalized().x, -1.0, 1.0)
+	var bob := absf(sin(phase)) * _still_target_height * STILL_WALK_BOB_RATIO
+	position = Vector2(0.0, -bob)
+	rotation = -horizontal * STILL_WALK_MAX_LEAN
+	queue_redraw()
+
 ## Chave estável do cache: mesma pasta, mesmas direções e mesmos fps.
 static func _frames_cache_key(config: CharacterSpriteSet) -> String:
 	return "%s|%d|%s|%.1f|%.1f|%.1f|%.1f|%.1f|%.1f|%.1f" % [
@@ -108,6 +182,8 @@ func play_state(state_name: String, screen_direction: Vector2) -> void:
 		play(animation)
 		if restart:
 			frame = 0
+	if not _still_direction_offsets.is_empty():
+		offset = _still_direction_offsets.get(direction, Vector2.ZERO)
 	current_state = state_name
 	current_direction = index
 

@@ -23,6 +23,33 @@
 - Crédito obrigatório: não
 - Observações: Arte original procedural (pixel art por código) criada para este projeto: 13 props de masmorra e atlas de piso de pedra 4x4. Sem assets de terceiros.
 
+### Caju Gothic UI — Fase 1
+
+- Autor: Caju (agente Muse) para Willian
+- Licença: CC0 1.0 (domínio público)
+- Origem: https://github.com/phonkremixexe-web/Eternal-Depth
+- Alterações: sim
+- Crédito obrigatório: não
+- Observações: Painel gótico 9-slice, moldura do minimapa, barra inferior e emblemas originais. Preview excluída.
+
+### Caju HD Characters — Fase 4 (Kael test)
+
+- Autor: Caju (agente Muse) para Willian
+- Licença: CC0 1.0 (domínio público)
+- Origem: https://github.com/phonkremixexe-web/Eternal-Depth
+- Alterações: não
+- Crédito obrigatório: não
+- Observações: Teste controlado do Kael: retrato e quatro PNGs direcionais estaticos; preview_kael.png excluida.
+
+### Caju HD Environment — Fase 2 + props Fase 3
+
+- Autor: Caju (agente Muse) para Willian
+- Licença: CC0 1.0 (domínio público)
+- Origem: https://github.com/phonkremixexe-web/Eternal-Depth
+- Alterações: sim
+- Crédito obrigatório: não
+- Observações: Fase 2: piso HD com normal map, parede, portão, tocha e luz radial; preview do piso excluída. Inclui os props grandes HD originais da Fase 3, preservados.
+
 ### Fire Spell Effect 02
 
 - Autor: Pimen

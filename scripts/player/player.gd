@@ -36,6 +36,14 @@ signal stamina_changed(current: float, maximum: float)
 const WALL_MASK := 4
 const HERO_SPRITE_FOLDER := "res://assets/characters/hero"
 const HERO_SPRITE_HEIGHT := 58.0
+const KAEL_HD_SPRITE_HEIGHT := 72.0
+const KAEL_HD_SPRITES := {
+	"s": "res://assets/characters/caju_hd/kael_sul.png",
+	"n": "res://assets/characters/caju_hd/kael_norte.png",
+	"e": "res://assets/characters/caju_hd/kael_leste.png",
+	"w": "res://assets/characters/caju_hd/kael_oeste.png",
+}
+const KAEL_STILL_WALK_CYCLES_PER_SECOND := 2.4
 const SKILL_DIR := "res://resources/skills"
 ## Distância mínima entre o herói e o cursor para considerar uma direção de mira.
 const AIM_DEADZONE := 6.0
@@ -72,6 +80,7 @@ var shake_strength: float = 0.0
 var selected_class: CharacterClassData
 var skill_controller: SkillController
 var visual: DirectionalSprite
+var kael_still_walk_phase := 0.0
 
 @onready var camera: Camera2D = $Camera2D
 
@@ -120,6 +129,10 @@ func apply_derived() -> void:
 func _setup_visual() -> void:
 	if visual == null:
 		return
+	if selected_class != null and selected_class.class_id == "kael":
+		if visual.apply_still_directions(KAEL_HD_SPRITES, KAEL_HD_SPRITE_HEIGHT):
+			queue_redraw()
+			return
 	if selected_class != null and selected_class.sprite_set != null:
 		if visual.apply(selected_class.sprite_set):
 			queue_redraw()
@@ -186,6 +199,7 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 	move_and_slide()
 	_update_visual(world_direction)
+	_update_kael_still_walk_motion(delta)
 	if Input.is_action_just_pressed("attack") and not is_dodging and not is_blocking:
 		try_attack()
 	if Input.is_action_just_pressed("skill_1"):
@@ -197,6 +211,19 @@ func _physics_process(delta: float) -> void:
 			GameState.loot_message.emit("Jogo salvo.")
 	if invulnerable_time > 0.0 or attack_visual > 0.0:
 		queue_redraw()
+
+func _update_kael_still_walk_motion(delta: float) -> void:
+	if selected_class == null or selected_class.class_id != "kael" or visual == null:
+		return
+	var moving := velocity.length_squared() > 0.01
+	if moving:
+		var movement_ratio := clampf(velocity.length() / maxf(move_speed, 1.0), 0.0, 1.0)
+		kael_still_walk_phase = fposmod(
+			kael_still_walk_phase + delta * TAU * KAEL_STILL_WALK_CYCLES_PER_SECOND * movement_ratio,
+			TAU
+		)
+	var screen_direction := velocity.normalized().rotated(-camera.global_rotation) if moving else Vector2.ZERO
+	visual.apply_still_walk_motion(screen_direction, kael_still_walk_phase, moving)
 
 ## Direção do cursor no mundo (zero quando não há mouse utilizável ou ele está sobre o herói).
 func _aim_direction() -> Vector2:

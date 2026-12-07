@@ -491,6 +491,52 @@
         "res://assets/tilesets/dungeon/caju_stone"
       ],
       "notes": "Arte original procedural (pixel art por código) criada para este projeto: 13 props de masmorra e atlas de piso de pedra 4x4. Sem assets de terceiros."
+    },
+    {
+      "id": "caju_gothic_ui",
+      "name": "Caju Gothic UI — Fase 1",
+      "author": "Caju (agente Muse) para Willian",
+      "license": "cc0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/phonkremixexe-web/Eternal-Depth",
+      "requires_credit": false,
+      "modified": true,
+      "status": "imported",
+      "paths": [
+        "res://assets/ui/caju_gotico"
+      ],
+      "notes": "Painel gótico 9-slice, moldura do minimapa, barra inferior e emblemas originais. Preview excluída."
+    },
+    {
+      "id": "caju_hd_environment",
+      "name": "Caju HD Environment — Fase 2 + props Fase 3",
+      "author": "Caju (agente Muse) para Willian",
+      "license": "cc0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/phonkremixexe-web/Eternal-Depth",
+      "requires_credit": false,
+      "modified": true,
+      "status": "imported",
+      "paths": [
+        "res://assets/tilesets/dungeon/caju_hd",
+        "res://assets/props/caju_hd"
+      ],
+      "notes": "Fase 2: piso HD com normal map, parede, portão, tocha e luz radial; preview do piso excluída. Inclui os props grandes HD originais da Fase 3, preservados."
+    },
+    {
+      "id": "caju_hd_characters",
+      "name": "Caju HD Characters — Fase 4 (Kael test)",
+      "author": "Caju (agente Muse) para Willian",
+      "license": "cc0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/phonkremixexe-web/Eternal-Depth",
+      "requires_credit": false,
+      "modified": false,
+      "status": "imported",
+      "paths": [
+        "res://assets/characters/caju_hd"
+      ],
+      "notes": "Teste controlado do Kael: retrato e quatro PNGs direcionais estaticos; preview_kael.png excluida."
     }
   ]
 }
