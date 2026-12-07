@@ -7,6 +7,8 @@ class_name UiSkin
 ## `PanelContainer` e os estados dos botões.
 
 const TEXTURE_ROOT := "res://assets/ui/crusenho/travelbook"
+const GOTHIC_ROOT := "res://assets/ui/caju_gotico"
+const GOTHIC_PANEL := "res://assets/ui/caju_gotico/painel_principal.png"
 const TEXTURES := {
 	"panel": "panel.png",
 	"panel_dark": "panel_dark.png",
@@ -26,7 +28,20 @@ static func panel_style(kind: String = "panel") -> StyleBox:
 	if _styles.has(key):
 		return _styles[key] as StyleBox
 	var file := str(TEXTURES.get(kind, TEXTURES["panel"]))
-	var style: StyleBox = _texture_style(TEXTURE_ROOT.path_join(file))
+	var gothic := kind == "panel" and texture_available(GOTHIC_PANEL)
+	var style: StyleBox = _texture_style(GOTHIC_PANEL) if gothic else null
+	if style is StyleBoxTexture and gothic:
+		var gothic_style := style as StyleBoxTexture
+		gothic_style.texture_margin_left = 200.0
+		gothic_style.texture_margin_right = 200.0
+		gothic_style.texture_margin_top = 160.0
+		gothic_style.texture_margin_bottom = 160.0
+		gothic_style.content_margin_left = 32.0
+		gothic_style.content_margin_right = 32.0
+		gothic_style.content_margin_top = 26.0
+		gothic_style.content_margin_bottom = 26.0
+	if style == null:
+		style = _texture_style(TEXTURE_ROOT.path_join(file))
 	if style == null:
 		var flat := StyleBoxFlat.new()
 		flat.bg_color = FALLBACK_BG_DARK if kind == "panel_dark" else FALLBACK_BG
@@ -59,14 +74,17 @@ static func texture_available(path: String) -> bool:
 	return ResourceLoader.exists(path)
 
 static func is_using_texture() -> bool:
-	return texture_available(TEXTURE_ROOT.path_join(str(TEXTURES["panel"])))
+	return is_using_gothic_ui() or texture_available(TEXTURE_ROOT.path_join(str(TEXTURES["panel"])))
+
+static func is_using_gothic_ui() -> bool:
+	return texture_available(GOTHIC_PANEL)
 
 ## Aplica o fundo do painel. Também fixa nearest para o 9-slice não borrar.
 static func apply_panel(panel: PanelContainer) -> void:
 	if panel == null:
 		return
 	panel.add_theme_stylebox_override("panel", panel_style("panel"))
-	panel.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	panel.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if is_using_gothic_ui() else CanvasItem.TEXTURE_FILTER_NEAREST
 
 ## Aplica os estados de botão recursivamente (menus construídos por código).
 static func apply_buttons(root: Node) -> void:

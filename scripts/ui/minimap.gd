@@ -17,7 +17,7 @@ var world: Node2D
 var _smooth_position := Vector2.ZERO
 
 func _ready() -> void:
-	custom_minimum_size = Vector2(280, 216)
+	custom_minimum_size = Vector2(232, 204)
 	size = custom_minimum_size
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 

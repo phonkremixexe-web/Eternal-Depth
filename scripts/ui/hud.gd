@@ -9,7 +9,10 @@ extends CanvasLayer
 @onready var stamina_bar: ProgressBar = $Panel/VBox/StaminaBar
 @onready var buffs_label: Label = $Panel/VBox/BuffsLabel
 @onready var help_label: Label = $HelpLabel
+@onready var help_bar: Panel = $HelpBar
+@onready var help_bar_overlay: ColorRect = $HelpBarOverlay
 @onready var minimap: DungeonMinimap = $Minimap
+@onready var minimap_frame: TextureRect = $MinimapFrame
 @onready var toast_label: Label = $ToastLabel
 
 var player_ref: PlayerCharacter
@@ -17,10 +20,27 @@ var toast_time: float = 0.0
 
 func _ready() -> void:
 	UiSkin.apply_panel(panel)
+	var help_bar_texture := load(UiSkin.GOTHIC_ROOT.path_join("barra_inferior.png")) as Texture2D
+	var help_bar_style := StyleBoxTexture.new()
+	help_bar_style.texture = help_bar_texture
+	help_bar_style.texture_margin_left = 320.0
+	help_bar_style.texture_margin_right = 320.0
+	help_bar_style.texture_margin_top = 20.0
+	help_bar_style.texture_margin_bottom = 20.0
+	help_bar_style.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+	help_bar.add_theme_stylebox_override("panel", help_bar_style)
+	help_bar.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	help_bar_overlay.color = Color(0.0, 0.0, 0.0, 0.35)
+	minimap_frame.texture = load(UiSkin.GOTHIC_ROOT.path_join("moldura_minimapa.png")) as Texture2D
+	minimap_frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	minimap_frame.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	if GameState.large_font:
 		panel.scale = Vector2(1.25, 1.25)
 	var viewport_width := get_viewport().get_visible_rect().size.x
-	minimap.position = Vector2(viewport_width - 296.0, 16.0)
+	minimap_frame.position = Vector2(viewport_width - 296.0, 0.0)
+	minimap_frame.size = Vector2(280.0, 280.0)
+	minimap.position = Vector2(viewport_width - 272.0, 36.0)
+	minimap.size = Vector2(232.0, 204.0)
 	help_label.text = InputBindings.help_line()
 	GameState.player_stats_changed.connect(_refresh)
 	GameState.inventory_changed.connect(_refresh)
