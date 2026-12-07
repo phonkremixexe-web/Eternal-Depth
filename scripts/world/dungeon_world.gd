@@ -25,6 +25,9 @@ const HD_WALL := "res://assets/props/caju_hd/parede_pedra_hd.png"
 const HD_GATE := "res://assets/props/caju_hd/portao_grade.png"
 const HD_TORCH := "res://assets/props/caju_hd/tocha_parede.png"
 const HD_LIGHT := "res://assets/props/caju_hd/luz_radial.png"
+## Selo gótico das portas de combate fechadas (substitui o retângulo vermelho).
+const DOOR_SEAL := "res://assets/props/caju_hd/selo_porta.png"
+const DOOR_SEAL_SIZE := 120.0
 
 var generator := DungeonGenerator.new()
 var player: PlayerCharacter
@@ -40,6 +43,7 @@ var key_pickup: Dictionary = {}
 var altars: Array[Dictionary] = []
 var secret_wall: BreakableWall
 var generation: Dictionary = {}
+var _seal_texture: Texture2D
 var enemy_sprite_folders: Array[String] = []
 var walls_root: Node2D
 var props_root: Node2D
@@ -946,6 +950,24 @@ func get_minimap_data() -> Dictionary:
 func _on_loot_message(message: String) -> void:
 	print("[TEMPESTADE] %s" % message)
 
+## Desenha o selo gótico centralizado na abertura da porta fechada, sem
+## deformar a textura: 120×120 sobre a abertura de 120×18, girado 90° nas
+## portas laterais. Os vãos da grade deixam o piso aparecer. Retorna false
+## quando a textura não existe (o chamador cai no retângulo vermelho antigo).
+func _draw_door_seal(rect: Rect2) -> bool:
+	if not ResourceLoader.exists(DOOR_SEAL):
+		return false
+	if _seal_texture == null:
+		_seal_texture = load(DOOR_SEAL) as Texture2D
+	if _seal_texture == null:
+		return false
+	var half := DOOR_SEAL_SIZE * 0.5
+	var rotation := PI * 0.5 if rect.size.y > rect.size.x else 0.0
+	draw_set_transform(rect.get_center(), rotation, Vector2.ONE)
+	draw_texture_rect(_seal_texture, Rect2(Vector2(-half, -half), Vector2(DOOR_SEAL_SIZE, DOOR_SEAL_SIZE)), false, Color(1.0, 0.93, 0.93))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	return true
+
 func _draw() -> void:
 	# Quando o piso (TileMapLayer) existe, pula os preenchimentos de sala/corredor.
 	if not _has_floor_tiles:
@@ -961,8 +983,9 @@ func _draw() -> void:
 	for door in doors:
 		var rect: Rect2 = door["rect"]
 		if bool(door["closed"]):
-			draw_rect(rect, Color("#8d2b3a"))
-			draw_rect(rect.grow(-3), Color("#e0768a"), false, 2.0)
+			if not _draw_door_seal(rect):
+				draw_rect(rect, Color("#8d2b3a"))
+				draw_rect(rect.grow(-3), Color("#e0768a"), false, 2.0)
 		else:
 			draw_rect(rect, Color("#4d4034"), false, 2.0)
 	if not key_door.is_empty():

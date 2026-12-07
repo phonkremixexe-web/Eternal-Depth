@@ -17,24 +17,25 @@ offset_bottom = 360.0
 [node name="VBox" type="VBoxContainer" parent="Panel"]
 
 [node name="InfoLabel" type="RichTextLabel" parent="Panel/VBox"]
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 14
 fit_content = true
 scroll_active = false
 autowrap_mode = 2
 
 [node name="ClassLabel" type="Label" parent="Panel/VBox"]
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 
 [node name="SkillLabel" type="RichTextLabel" parent="Panel/VBox"]
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 fit_content = true
 scroll_active = false
 autowrap_mode = 2
 
 [node name="InventoryLabel" type="Label" parent="Panel/VBox"]
+theme_override_font_sizes/font_size = 12
 
 [node name="StaminaLabel" type="Label" parent="Panel/VBox"]
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 
 [node name="StaminaBar" type="ProgressBar" parent="Panel/VBox"]
 custom_minimum_size = Vector2(0, 10)
@@ -42,7 +43,7 @@ show_percentage = false
 max_value = 100.0
 
 [node name="BuffsLabel" type="Label" parent="Panel/VBox"]
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 
 [node name="MinimapFrame" type="Panel" parent="."]
 mouse_filter = 2

@@ -36,10 +36,12 @@ static func panel_style(kind: String = "panel") -> StyleBox:
 		gothic_style.texture_margin_right = 64.0
 		gothic_style.texture_margin_top = 52.0
 		gothic_style.texture_margin_bottom = 52.0
-		gothic_style.content_margin_left = 32.0
-		gothic_style.content_margin_right = 32.0
-		gothic_style.content_margin_top = 26.0
-		gothic_style.content_margin_bottom = 26.0
+		# O metal da moldura v3 ocupa ~49 px de cada lado da textura; o texto
+		# precisa viver no centro escuro, sem encostar no filete dourado.
+		gothic_style.content_margin_left = 56.0
+		gothic_style.content_margin_right = 56.0
+		gothic_style.content_margin_top = 54.0
+		gothic_style.content_margin_bottom = 54.0
 		gothic_style.draw_center = true
 	if style == null:
 		style = _texture_style(TEXTURE_ROOT.path_join(file))
