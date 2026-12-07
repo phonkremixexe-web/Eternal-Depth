@@ -442,8 +442,7 @@
       "modified": true,
       "status": "imported",
       "paths": [
-        "res://assets/tilesets/dungeon/atomic",
-        "res://assets/props/atomic"
+        "res://assets/tilesets/dungeon/atomic"
       ],
       "notes": "Tier PLUS US$ 7,99 para tiles+props+chefes; piso visual em 2×."
     },
