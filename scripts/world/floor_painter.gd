@@ -62,11 +62,15 @@ static func paint(host: Node2D, rooms: Array[Dictionary], corridors: Array[Dicti
 static func has_atlas() -> bool:
 	return not _find_atlas().is_empty()
 
-## Nenhum atlas está configurado de forma segura para uso como piso.
+## Atlas de piso curado (pacote caju_stone): todos os tiles do atlas são piso.
 static func _find_atlas() -> String:
 	# A pasta pode conter spritesheets completas, templates e assets ainda planned.
-	# Até haver um TileSet com seleção explícita de regiões/tipos de tile, qualquer
-	# PNG encontrado aqui pode pintar paredes no piso. Mantém-se o fallback _draw.
+	# Por isso o atlas NÃO é descoberto por varredura: só entra o arquivo explícito
+	# abaixo, cujo conteúdo inteiro é piso de pedra (sem paredes nem objetos).
+	# Sem ele, mantém-se o fallback _draw.
+	const FLOOR_ATLAS := "res://assets/tilesets/dungeon/caju_stone/caju_floor_atlas.png"
+	if FileAccess.file_exists(FLOOR_ATLAS):
+		return FLOOR_ATLAS
 	return ""
 
 ## Converte um rect do mundo (px) para um rect de células de tile (16 px, scale 2).

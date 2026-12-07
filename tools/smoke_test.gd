@@ -1673,7 +1673,7 @@ func _test_props_and_transition() -> void:
 func _test_floor_painter() -> void:
 	# PNGs soltos/spritesheets não são uma configuração de tileset para pintura.
 	var has_atlas := FloorPainter.has_atlas()
-	check(not has_atlas, "sem TileSet configurado, FloorPainter mantém fallback procedural")
+	check(has_atlas, "atlas de piso curado está configurado (FloorPainter ativo)")
 	var host := Node2D.new()
 	add_child(host)
 	var gen := DungeonGenerator.new()

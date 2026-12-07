@@ -14,6 +14,15 @@
 - Crédito obrigatório: não
 - Observações: Licença comercial do pack; guardar comprovante fora do repositório. Herói e inimigos atuais.
 
+### Caju Dungeon Environment
+
+- Autor: Caju (agente Muse) para Willian
+- Licença: CC0 1.0 (domínio público)
+- Origem: https://github.com/phonkremixexe-web/Eternal-Depth
+- Alterações: não
+- Crédito obrigatório: não
+- Observações: Arte original procedural (pixel art por código) criada para este projeto: 13 props de masmorra e atlas de piso de pedra 4x4. Sem assets de terceiros.
+
 ### Fire Spell Effect 02
 
 - Autor: Pimen

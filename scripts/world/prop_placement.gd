@@ -61,6 +61,20 @@ static func populate(host: Node2D, rooms: Array[Dictionary], doors: Array[Dictio
 					found = true
 					break
 			if not found:
+				# Varredura determinística de reserva: sem ela, salas pequenas
+				# podiam ficar sem prop só pelo sorteio (a área válida é estreita).
+				var gy := rect.position.y + EDGE_MARGIN
+				while not found and gy <= rect.end.y - EDGE_MARGIN:
+					var gx := rect.position.x + EDGE_MARGIN
+					while gx <= rect.end.x - EDGE_MARGIN:
+						var candidate := Vector2(gx, gy)
+						if is_valid_spot(candidate, rect, center, doors):
+							spot = candidate
+							found = true
+							break
+						gx += 16.0
+					gy += 16.0
+			if not found:
 				continue
 			var texture := load(textures[rng.randi_range(0, textures.size() - 1)]) as Texture2D
 			if texture == null:

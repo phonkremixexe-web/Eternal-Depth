@@ -475,6 +475,22 @@
         "res://assets/ui/foozle"
       ],
       "notes": "CC0; HUD pintada estilo Diablo, candidata a StyleBoxTexture 9-slice se a direção de arte mudar."
+    },
+    {
+      "id": "caju_dungeon_environment",
+      "name": "Caju Dungeon Environment",
+      "author": "Caju (agente Muse) para Willian",
+      "license": "cc0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://github.com/phonkremixexe-web/Eternal-Depth",
+      "requires_credit": false,
+      "modified": false,
+      "status": "imported",
+      "paths": [
+        "res://assets/props/caju_dungeon_props",
+        "res://assets/tilesets/dungeon/caju_stone"
+      ],
+      "notes": "Arte original procedural (pixel art por código) criada para este projeto: 13 props de masmorra e atlas de piso de pedra 4x4. Sem assets de terceiros."
     }
   ]
 }
